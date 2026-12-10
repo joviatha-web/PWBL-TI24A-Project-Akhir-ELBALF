@@ -1,0 +1,49 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Aggregator Kuliner & Reservasi Meja</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Aggregator Kuliner & Reservasi Meja</h1>
+    <p id="recommendation-banner">Memuat rekomendasi...</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Daftar Kuliner</h2>
+      <div id="venue-list" class="grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Form Reservasi Meja</h2>
+      <form id="reservation-form">
+        <label>Pilih Tempat
+          <select id="venue-select" required></select>
+        </label>
+        <label>Nama Pemesan
+          <input type="text" id="customer-name" required />
+        </label>
+        <label>Jumlah Tamu
+          <input type="number" id="guests" min="1" value="2" required />
+        </label>
+        <label>Tanggal
+          <input type="date" id="date" required />
+        </label>
+        <label>Jam
+          <input type="time" id="time" value="19:00" required />
+        </label>
+        <button type="submit">Reservasi Sekarang</button>
+      </form>
+      <div id="result-box"></div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

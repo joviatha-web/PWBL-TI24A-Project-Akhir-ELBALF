@@ -1,0 +1,287 @@
+[
+  {
+    "id": "v1",
+    "name": "Warung Kopi Nusantara",
+    "category": "Kopi & Sarapan",
+    "area": "Tanjung Karang",
+    "priceRange": "Rp15.000 - Rp45.000",
+    "rating": 4.7,
+    "indoorAvailable": true,
+    "outdoorAvailable": true,
+    "tables": [
+      { "code": "T01", "capacity": 2 },
+      { "code": "T02", "capacity": 4 },
+      { "code": "T03", "capacity": 6 }
+    ]
+  },
+  {
+    "id": "v2",
+    "name": "Saung Bakar Pesisir",
+    "category": "Seafood & Keluarga",
+    "area": "Teluk Betung",
+    "priceRange": "Rp35.000 - Rp120.000",
+    "rating": 4.8,
+    "indoorAvailable": true,
+    "outdoorAvailable": false,
+    "tables": [
+      { "code": "A01", "capacity": 4 },
+      { "code": "A02", "capacity": 8 }
+    ]
+  },
+  {
+    "id": "v3",
+    "name": "Pindang Baung Way Halim",
+    "category": "Masakan Khas Lampung",
+    "area": "Way Halim",
+    "priceRange": "Rp30.000 - Rp85.000",
+    "rating": 4.8,
+    "indoorAvailable": true,
+    "outdoorAvailable": true,
+    "tables": [
+      { "code": "W01", "capacity": 4 },
+      { "code": "W02", "capacity": 6 },
+      { "code": "W03", "capacity": 10 }
+    ]
+  },
+  {
+    "id": "v4",
+    "name": "Kopi Senja Kedaton",
+    "category": "Kafe & Nongkrong",
+    "area": "Kedaton",
+    "priceRange": "Rp18.000 - Rp55.000",
+    "rating": 4.6,
+    "indoorAvailable": true,
+    "outdoorAvailable": true,
+    "tables": [
+      { "code": "K01", "capacity": 2 },
+      { "code": "K02", "capacity": 4 }
+    ]
+  },
+  {
+    "id": "v5",
+    "name": "Seruit Agung Pahoman",
+    "category": "Masakan Khas Lampung",
+    "area": "Pahoman",
+    "priceRange": "Rp25.000 - Rp75.000",
+    "rating": 4.9,
+    "indoorAvailable": true,
+    "outdoorAvailable": false,
+    "tables": [
+      { "code": "P01", "capacity": 4 },
+      { "code": "P02", "capacity": 6 }
+    ]
+  },
+  {
+    "id": "v6",
+    "name": "RM Padang Salero Minang",
+    "category": "Masakan Padang",
+    "area": "Tanjung Senang",
+    "priceRange": "Rp20.000 - Rp60.000",
+    "rating": 4.5,
+    "indoorAvailable": true,
+    "outdoorAvailable": false,
+    "tables": [
+      { "code": "M01", "capacity": 4 },
+      { "code": "M02", "capacity": 6 }
+    ]
+  },
+  {
+    "id": "v7",
+    "name": "Gubug Bambu Kemiling",
+    "category": "Resto Keluarga & Lesehan",
+    "area": "Kemiling",
+    "priceRange": "Rp30.000 - Rp110.000",
+    "rating": 4.7,
+    "indoorAvailable": false,
+    "outdoorAvailable": true,
+    "tables": [
+      { "code": "G01", "capacity": 6 },
+      { "code": "G02", "capacity": 12 }
+    ]
+  },
+  {
+    "id": "v8",
+    "name": "Bakso & Mie Ayam Mas Joko",
+    "category": "Bakso & Mie",
+    "area": "Labuhan Ratu",
+    "priceRange": "Rp15.000 - Rp35.000",
+    "rating": 4.6,
+    "indoorAvailable": true,
+    "outdoorAvailable": false,
+    "tables": [
+      { "code": "B01", "capacity": 2 },
+      { "code": "B02", "capacity": 4 }
+    ]
+  },
+  {
+    "id": "v9",
+    "name": "Dapur Sunda Cik Ditiro",
+    "category": "Masakan Sunda",
+    "area": "Kemiling",
+    "priceRange": "Rp25.000 - Rp90.000",
+    "rating": 4.7,
+    "indoorAvailable": true,
+    "outdoorAvailable": true,
+    "tables": [
+      { "code": "S01", "capacity": 4 },
+      { "code": "S02", "capacity": 8 }
+    ]
+  },
+  {
+    "id": "v10",
+    "name": "Bebek Goreng Sambal Ijo Antasari",
+    "category": "Ayam & Bebek",
+    "area": "Antasari",
+    "priceRange": "Rp22.000 - Rp50.000",
+    "rating": 4.5,
+    "indoorAvailable": true,
+    "outdoorAvailable": true,
+    "tables": [
+      { "code": "D01", "capacity": 2 },
+      { "code": "D02", "capacity": 4 }
+    ]
+  },
+  {
+    "id": "v11",
+    "name": "Roastery Tapis Coffee",
+    "category": "Kafe & Nongkrong",
+    "area": "Enggal",
+    "priceRange": "Rp20.000 - Rp65.000",
+    "rating": 4.8,
+    "indoorAvailable": true,
+    "outdoorAvailable": true,
+    "tables": [
+      { "code": "R01", "capacity": 2 },
+      { "code": "R02", "capacity": 4 },
+      { "code": "R03", "capacity": 6 }
+    ]
+  },
+  {
+    "id": "v12",
+    "name": "Sate Maranggi & Tongseng Sukarame",
+    "category": "Sate & Olahan Daging",
+    "area": "Sukarame",
+    "priceRange": "Rp25.000 - Rp70.000",
+    "rating": 4.6,
+    "indoorAvailable": true,
+    "outdoorAvailable": false,
+    "tables": [
+      { "code": "SM1", "capacity": 4 },
+      { "code": "SM2", "capacity": 6 }
+    ]
+  },
+  {
+    "id": "v13",
+    "name": "Kedai Ramen & Bento Sakura",
+    "category": "Masakan Jepang",
+    "area": "Kedaton",
+    "priceRange": "Rp28.000 - Rp75.000",
+    "rating": 4.7,
+    "indoorAvailable": true,
+    "outdoorAvailable": false,
+    "tables": [
+      { "code": "J01", "capacity": 2 },
+      { "code": "J02", "capacity": 4 }
+    ]
+  },
+  {
+    "id": "v14",
+    "name": "Pempek Palembang Cek Ayu",
+    "category": "Pempek & Kudapan",
+    "area": "Tanjung Karang",
+    "priceRange": "Rp15.000 - Rp55.000",
+    "rating": 4.6,
+    "indoorAvailable": true,
+    "outdoorAvailable": false,
+    "tables": [
+      { "code": "PM1", "capacity": 2 },
+      { "code": "PM2", "capacity": 4 }
+    ]
+  },
+  {
+    "id": "v15",
+    "name": "Bistro Bukit Langit",
+    "category": "Western & Fusion",
+    "area": "Sukadanaham",
+    "priceRange": "Rp45.000 - Rp150.000",
+    "rating": 4.9,
+    "indoorAvailable": true,
+    "outdoorAvailable": true,
+    "tables": [
+      { "code": "BL1", "capacity": 2 },
+      { "code": "BL2", "capacity": 4 },
+      { "code": "BL3", "capacity": 8 }
+    ]
+  },
+  {
+    "id": "v16",
+    "name": "Soto Betawi & Empal Gentong",
+    "category": "Soto & Sup",
+    "area": "Way Halim",
+    "priceRange": "Rp22.000 - Rp50.000",
+    "rating": 4.5,
+    "indoorAvailable": true,
+    "outdoorAvailable": false,
+    "tables": [
+      { "code": "SB1", "capacity": 4 },
+      { "code": "SB2", "capacity": 6 }
+    ]
+  },
+  {
+    "id": "v17",
+    "name": "Warung Ikan Bakar Lempasing",
+    "category": "Seafood & Keluarga",
+    "area": "Teluk Betung",
+    "priceRange": "Rp35.000 - Rp130.000",
+    "rating": 4.7,
+    "indoorAvailable": false,
+    "outdoorAvailable": true,
+    "tables": [
+      { "code": "L01", "capacity": 4 },
+      { "code": "L02", "capacity": 8 }
+    ]
+  },
+  {
+    "id": "v18",
+    "name": "Dimsum & Bubur Ayam Kopitiam",
+    "category": "Kopi & Sarapan",
+    "area": "Enggal",
+    "priceRange": "Rp18.000 - Rp55.000",
+    "rating": 4.8,
+    "indoorAvailable": true,
+    "outdoorAvailable": true,
+    "tables": [
+      { "code": "KP1", "capacity": 2 },
+      { "code": "KP2", "capacity": 4 }
+    ]
+  },
+  {
+    "id": "v19",
+    "name": "Ayam Geprek & Penyet Sambal Korek",
+    "category": "Ayam & Bebek",
+    "area": "Labuhan Ratu",
+    "priceRange": "Rp15.000 - Rp35.000",
+    "rating": 4.4,
+    "indoorAvailable": true,
+    "outdoorAvailable": false,
+    "tables": [
+      { "code": "AG1", "capacity": 2 },
+      { "code": "AG2", "capacity": 4 }
+    ]
+  },
+  {
+    "id": "v20",
+    "name": "Taman Kuliner & Gelato Rajabasa",
+    "category": "Dessert & Kafe",
+    "area": "Rajabasa",
+    "priceRange": "Rp20.000 - Rp60.000",
+    "rating": 4.7,
+    "indoorAvailable": true,
+    "outdoorAvailable": true,
+    "tables": [
+      { "code": "RJ1", "capacity": 2 },
+      { "code": "RJ2", "capacity": 4 },
+      { "code": "RJ3", "capacity": 6 }
+    ]
+  }
+]

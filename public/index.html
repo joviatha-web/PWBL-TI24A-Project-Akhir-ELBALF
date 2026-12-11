@@ -1,20 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aggregator Kuliner & Reservasi Meja</title>
+</head>
 <body>
   <h1>Rekomendasi Tempat Kuliner</h1>
-  <div id="status-rekomendasi">Memuat data...</div>
-  <div id="daftar-kuliner"></div>
-  <select id="pilih-tempat"></select>
+  <p id="status-rekomendasi">Memuat rekomendasi...</p>
+
+  <section>
+    <h2>Daftar Kuliner</h2>
+    <div id="daftar-kuliner"></div>
+  </section>
+
+  <section>
+    <h2>Form Reservasi Meja</h2>
+    <form id="form-reservasi">
+      <label for="pilih-tempat">Pilih Tempat</label>
+      <select id="pilih-tempat" name="tempat">
+        <option value="">-- Pilih Tempat --</option>
+      </select>
+    </form>
+  </section>
+
   <script>
-   async function muatTempatKuliner() {
-  const statusEl = document.getElementById("status-rekomendasi");
-  const listEl = document.getElementById("daftar-kuliner");
-  const selectEl = document.getElementById("pilih-tempat");
+    async function muatTempatKuliner() {
+      const statusEl = document.getElementById("status-rekomendasi");
+      const listEl = document.getElementById("daftar-kuliner");
+      const selectEl = document.getElementById("pilih-tempat");
 
-  try {
-    const res = await fetch("/api/venues?weather=cerah");
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      try {
+        const res = await fetch("/api/venues?weather=cerah");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-    const data = await res.json();
-    const items = Array.isArray(data) ? data : (data.data || []);
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (data.data || data.venues || []);
 
         if (statusEl) statusEl.textContent = "";
         if (listEl) listEl.innerHTML = "";
@@ -26,7 +47,7 @@
         }
 
         items.forEach((tempat) => {
-          const nama = tempat.nama || tempat.name || "";
+          const nama = tempat.nama || tempat.name || "Tanpa Nama";
           const alamat = tempat.alamat || tempat.address || "";
 
           if (listEl) {
@@ -46,12 +67,13 @@
             selectEl.appendChild(option);
           }
         });
-  } catch (err) {
-    console.error("Gagal memuat tempat:", err);
-    if (statusEl) statusEl.textContent = "Gagal memuat data tempat.";
-  }
-}
+      } catch (err) {
+        console.error("Gagal memuat tempat:", err);
+        if (statusEl) statusEl.textContent = `Gagal memuat data tempat (${err.message}).`;
+      }
+    }
 
     document.addEventListener("DOMContentLoaded", muatTempatKuliner);
   </script>
 </body>
+</html>

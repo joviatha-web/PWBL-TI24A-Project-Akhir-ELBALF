@@ -3,77 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aggregator Kuliner & Reservasi Meja</title>
+  <meta name="description" content="Temukan tempat kuliner dan pesan meja di Bandar Lampung." />
+  <title>Kuliner Bandar Lampung | Reservasi Meja</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/api.js" defer></script>
+  <script src="/js/app.js" defer></script>
 </head>
 <body>
-  <h1>Rekomendasi Tempat Kuliner</h1>
-  <p id="status-rekomendasi">Memuat rekomendasi...</p>
+  <header>
+    <div class="header-content">
+      <p class="eyebrow">Jelajahi rasa lokal</p>
+      <h1>Kuliner Bandar Lampung</h1>
+      <p>Temukan tempat makan favorit dan pesan meja dengan mudah.</p>
+    </div>
+  </header>
 
-  <section>
-    <h2>Daftar Kuliner</h2>
-    <div id="daftar-kuliner"></div>
-  </section>
+  <main class="container">
+    <section class="panel" aria-labelledby="venues-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Pilihan untukmu</p>
+          <h2 id="venues-heading">Rekomendasi tempat kuliner</h2>
+        </div>
+      </div>
+      <p id="recommendation-banner" class="recommendation" aria-live="polite">Memuat rekomendasi...</p>
+      <div id="venue-list" class="grid" aria-live="polite"></div>
+    </section>
 
-  <section>
-    <h2>Form Reservasi Meja</h2>
-    <form id="form-reservasi">
-      <label for="pilih-tempat">Pilih Tempat</label>
-      <select id="pilih-tempat" name="tempat">
-        <option value="">-- Pilih Tempat --</option>
-      </select>
-    </form>
-  </section>
+    <section class="panel reservation-panel" aria-labelledby="reservation-heading">
+      <p class="eyebrow">Rencanakan kunjunganmu</p>
+      <h2 id="reservation-heading">Reservasi meja</h2>
+      <form id="reservation-form">
+        <label for="venue-select">Tempat kuliner</label>
+        <select id="venue-select" name="venueId" required>
+          <option value="">Pilih tempat kuliner</option>
+        </select>
 
-  <script>
-    async function muatTempatKuliner() {
-      const statusEl = document.getElementById("status-rekomendasi");
-      const listEl = document.getElementById("daftar-kuliner");
-      const selectEl = document.getElementById("pilih-tempat");
+        <label for="customer-name">Nama pemesan</label>
+        <input id="customer-name" name="customerName" type="text" autocomplete="name" required />
 
-      try {
-        const res = await fetch("/api/venues?weather=cerah");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        <label for="guests">Jumlah tamu</label>
+        <input id="guests" name="guests" type="number" min="1" value="2" required />
 
-        const data = await res.json();
-        const items = Array.isArray(data) ? data : (data.data || data.venues || []);
+        <div class="form-row">
+          <div>
+            <label for="date">Tanggal</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+          <div>
+            <label for="time">Waktu</label>
+            <input id="time" name="time" type="time" required />
+          </div>
+        </div>
 
-        if (statusEl) statusEl.textContent = "";
-        if (listEl) listEl.innerHTML = "";
-        if (selectEl) selectEl.innerHTML = '<option value="">-- Pilih Tempat --</option>';
-
-        if (!items.length) {
-          if (listEl) listEl.innerHTML = "<p>Belum ada data tempat kuliner.</p>";
-          return;
-        }
-
-        items.forEach((tempat) => {
-          const nama = tempat.nama || tempat.name || "Tanpa Nama";
-          const alamat = tempat.alamat || tempat.address || "";
-
-          if (listEl) {
-            const card = document.createElement("div");
-            card.className = "card-kuliner";
-            card.innerHTML = `
-              <h3>${nama}</h3>
-              <p>${alamat}</p>
-            `;
-            listEl.appendChild(card);
-          }
-
-          if (selectEl) {
-            const option = document.createElement("option");
-            option.value = tempat.id ?? nama;
-            option.textContent = nama;
-            selectEl.appendChild(option);
-          }
-        });
-      } catch (err) {
-        console.error("Gagal memuat tempat:", err);
-        if (statusEl) statusEl.textContent = `Gagal memuat data tempat (${err.message}).`;
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", muatTempatKuliner);
-  </script>
+        <button type="submit">Pesan meja</button>
+      </form>
+      <pre id="result-box" class="result-box" aria-live="polite"></pre>
+    </section>
+  </main>
 </body>
 </html>

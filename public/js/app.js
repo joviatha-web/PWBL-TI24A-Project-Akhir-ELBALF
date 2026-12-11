@@ -4,24 +4,40 @@ async function initApp() {
   const venueSelectEl = document.getElementById("venue-select");
   const bannerEl = document.getElementById("recommendation-banner");
 
-  const { recommendation, data } = await fetchVenues("cerah");
-  bannerEl.textContent = recommendation.note;
+  try {
+    const { recommendation, data } = await fetchVenues("cerah");
+    bannerEl.textContent = recommendation.note;
+    venueListEl.replaceChildren();
+    venueSelectEl.replaceChildren(new Option("Pilih tempat kuliner", ""));
 
-  venueListEl.innerHTML = data
-    .map(
-      (v) => `
-      <div class="card">
-        <h3>${v.name}</h3>
-        <p>${v.category} • Rating ${v.rating}</p>
-        <p>${v.priceRange}</p>
-      </div>
-    `
-    )
-    .join("");
+    if (!data.length) {
+      venueListEl.textContent = "Belum ada tempat kuliner yang tersedia.";
+      return;
+    }
 
-  venueSelectEl.innerHTML = data
-    .map((v) => `<option value="${v.id}">${v.name}</option>`)
-    .join("");
+    data.forEach((venue) => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const name = document.createElement("h3");
+      name.textContent = venue.name;
+      const category = document.createElement("p");
+      category.className = "venue-category";
+      category.textContent = venue.category;
+      const address = document.createElement("p");
+      address.textContent = venue.address;
+      const price = document.createElement("p");
+      price.className = "venue-price";
+      price.textContent = venue.priceRange;
+
+      card.append(name, category, address, price);
+      venueListEl.appendChild(card);
+      venueSelectEl.add(new Option(venue.name, venue.id));
+    });
+  } catch (error) {
+    bannerEl.textContent = error.message;
+    venueListEl.textContent = "Tempat kuliner belum dapat dimuat. Coba muat ulang halaman.";
+  }
 }
 
 document
@@ -36,12 +52,14 @@ document
       time: document.getElementById("time").value
     };
 
-    const result = await submitReservation(payload);
-    document.getElementById("result-box").innerText = JSON.stringify(
-      result,
-      null,
-      2
-    );
+    const resultBox = document.getElementById("result-box");
+    resultBox.textContent = "Memproses reservasi...";
+    try {
+      const result = await submitReservation(payload);
+      resultBox.textContent = `${result.message}\nNomor reservasi: ${result.reservation.id}\nStatus: ${result.reservation.status}\nTotal pembayaran: Rp${result.payment.amount.toLocaleString("id-ID")}`;
+    } catch (error) {
+      resultBox.textContent = error.message;
+    }
   });
 
 initApp();

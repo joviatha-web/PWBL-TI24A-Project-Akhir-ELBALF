@@ -2,7 +2,7 @@
 const path = require("path");
 const fs = require("fs");
 
-const dataPath = path.join(__dirname, "../data/venues.json");
+const dataPath = path.join(__dirname, "data/venues.json");
 
 function loadVenues() {
   const raw = fs.readFileSync(dataPath, "utf-8");

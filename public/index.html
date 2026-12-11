@@ -4,18 +4,17 @@
   <div id="daftar-kuliner"></div>
   <select id="pilih-tempat"></select>
   <script>
-    async function muatTempatKuliner() {
-      const statusEl = document.getElementById("status-rekomendasi");
-      const listEl = document.getElementById("daftar-kuliner");
-      const selectEl = document.getElementById("pilih-tempat");
+   async function muatTempatKuliner() {
+  const statusEl = document.getElementById("status-rekomendasi");
+  const listEl = document.getElementById("daftar-kuliner");
+  const selectEl = document.getElementById("pilih-tempat");
 
-      try {
-        // Sesuaikan endpoint & field dengan backend kamu (misal /api/venues?weather=cerah)
-        const res = await fetch("/api/venues?weather=cerah");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  try {
+    const res = await fetch("/api/venues?weather=cerah");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-        const data = await res.json();
-        const items = Array.isArray(data) ? data : (data.data || []);
+    const data = await res.json();
+    const items = Array.isArray(data) ? data : (data.data || []);
 
         if (statusEl) statusEl.textContent = "";
         if (listEl) listEl.innerHTML = "";
@@ -47,11 +46,11 @@
             selectEl.appendChild(option);
           }
         });
-      } catch (err) {
-        console.error("Gagal memuat tempat:", err);
-        if (statusEl) statusEl.textContent = "Gagal memuat data tempat.";
-      }
-    }
+  } catch (err) {
+    console.error("Gagal memuat tempat:", err);
+    if (statusEl) statusEl.textContent = "Gagal memuat data tempat.";
+  }
+}
 
     document.addEventListener("DOMContentLoaded", muatTempatKuliner);
   </script>

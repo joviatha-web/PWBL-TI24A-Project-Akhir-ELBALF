@@ -18,7 +18,7 @@ function getAllVenues({ category, minRating } = {}) {
 }
 
 function getVenueById(id) {
-  return loadVenues().find((v) => v.id === id) || null;
+  return loadVenues().find((v) => String(v.id) === String(id)) || null;
 }
 
 module.exports = { getAllVenues, getVenueById };

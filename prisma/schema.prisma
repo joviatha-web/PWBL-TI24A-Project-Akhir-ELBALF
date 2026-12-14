@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../dev.db"
+}
+
+model Venue {
+  id           Int           @id
+  name         String
+  address      String
+  category     String
+  weather      String
+  priceRange   String
+  reservations Reservation[]
+}
+
+model Reservation {
+  id           String   @id
+  venueId      Int
+  venueName    String
+  customerName String
+  guests       Int
+  date         String
+  time         String
+  status       String
+  createdAt    DateTime @default(now())
+  venue        Venue    @relation(fields: [venueId], references: [id], onDelete: Restrict)
+
+  @@index([venueId])
+}

@@ -10,6 +10,11 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "../../public")));
 app.use("/api", routes);
+app.use((error, req, res, next) => {
+  console.error("Permintaan API gagal:", error);
+  if (res.headersSent) return next(error);
+  res.status(500).json({ message: "Terjadi kesalahan pada server." });
+});
 
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);

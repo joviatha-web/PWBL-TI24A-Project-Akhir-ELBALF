@@ -7,13 +7,13 @@ const {
 } = require("../models/reservationModel");
 const { createPaymentReference } = require("../services/paymentService");
 
-function storeReservation(req, res) {
-  const venue = getVenueById(req.body.venueId);
+async function storeReservation(req, res) {
+  const venue = await getVenueById(req.body.venueId);
   if (!venue) {
     return res.status(404).json({ message: "Tempat kuliner tidak ditemukan." });
   }
 
-  const reservation = createReservation({
+  const reservation = await createReservation({
     venueId: venue.id,
     venueName: venue.name,
     customerName: req.body.customerName,
@@ -23,7 +23,7 @@ function storeReservation(req, res) {
   });
 
   const payment = createPaymentReference(reservation);
-  const confirmed = updateReservationStatus(reservation.id, "confirmed");
+  const confirmed = await updateReservationStatus(reservation.id, "confirmed");
 
   res.status(201).json({
     message: "Reservasi meja berhasil dibuat.",
@@ -32,8 +32,8 @@ function storeReservation(req, res) {
   });
 }
 
-function indexReservations(req, res) {
-  res.json({ data: listReservations() });
+async function indexReservations(req, res) {
+  res.json({ data: await listReservations() });
 }
 
 module.exports = { storeReservation, indexReservations };

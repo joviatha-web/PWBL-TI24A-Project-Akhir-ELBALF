@@ -1,8 +1,8 @@
 // src/models/venueModel.js
-const { loadVenues } = require("../config/db");
+const { prisma } = require("../config/db");
 
-function getAllVenues({ category, minRating } = {}) {
-  let venues = loadVenues();
+async function getAllVenues({ category, minRating } = {}) {
+  let venues = await prisma.venue.findMany({ orderBy: { id: "asc" } });
 
   if (category && category !== "all") {
     venues = venues.filter(
@@ -18,7 +18,10 @@ function getAllVenues({ category, minRating } = {}) {
 }
 
 function getVenueById(id) {
-  return loadVenues().find((v) => String(v.id) === String(id)) || null;
+  const venueId = Number(id);
+  if (!Number.isInteger(venueId)) return null;
+
+  return prisma.venue.findUnique({ where: { id: venueId } });
 }
 
 module.exports = { getAllVenues, getVenueById };

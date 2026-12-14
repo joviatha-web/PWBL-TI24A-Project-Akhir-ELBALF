@@ -1,26 +1,23 @@
 // src/models/reservationModel.js
-const reservations = [];
+const { randomUUID } = require("crypto");
+const { prisma } = require("../config/db");
 
 function createReservation(payload) {
-  const newItem = {
-    id: `RSV-${Date.now()}`,
-    ...payload,
-    status: "pending_payment",
-    createdAt: new Date().toISOString()
-  };
-  reservations.push(newItem);
-  return newItem;
+  return prisma.reservation.create({
+    data: {
+      id: `RSV-${randomUUID()}`,
+      ...payload,
+      status: "pending_payment"
+    }
+  });
 }
 
 function listReservations() {
-  return reservations;
+  return prisma.reservation.findMany({ orderBy: { createdAt: "asc" } });
 }
 
 function updateReservationStatus(id, status) {
-  const target = reservations.find((item) => item.id === id);
-  if (!target) return null;
-  target.status = status;
-  return target;
+  return prisma.reservation.update({ where: { id }, data: { status } });
 }
 
 module.exports = {

@@ -3,64 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Temukan tempat kuliner dan pesan meja di Bandar Lampung." />
-  <title>Kuliner Bandar Lampung | Reservasi Meja</title>
+  <meta name="description" content="Temukan tempat kuliner terbaik di Bandar Lampung dan pesan meja dengan mudah." />
+  <meta name="theme-color" content="#f7f3eb" />
+  <title>RasaKita | Kuliner Bandar Lampung</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/css/style.css" />
   <script src="/js/api.js" defer></script>
   <script src="/js/app.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="header-content">
-      <p class="eyebrow">Jelajahi rasa lokal</p>
-      <h1>Kuliner Bandar Lampung</h1>
-      <p>Temukan tempat makan favorit dan pesan meja dengan mudah.</p>
-    </div>
+  <header class="site-header">
+    <nav class="navigation container" aria-label="Navigasi utama">
+      <a class="brand" href="#" aria-label="RasaKita, beranda">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>rasa<span class="brand-accent">kita</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#explore">Jelajahi</a>
+        <a href="#reservation">Reservasi</a>
+      </div>
+      <a class="nav-cta" href="#explore">Temukan tempat <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
 
-  <main class="container">
-    <section class="panel" aria-labelledby="venues-heading">
+  <main>
+    <section class="hero container" aria-labelledby="hero-heading">
+      <img
+        class="hero-image"
+        src="/images/soul-food-pictures-sunday-supper-spread-hero.webp"
+        alt="Hidangan hangat untuk dinikmati bersama: ayam goreng, makaroni keju, sayuran, dan roti jagung"
+      />
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow"><span aria-hidden="true">✦</span> Rekomendasi kuliner Bandar Lampung</p>
+        <h1 id="hero-heading">Temukan rasa,<br />rayakan <em>kebersamaan.</em></h1>
+        <p class="hero-copy">Dari tempat makan favorit sampai meja yang sudah siap untukmu. Semua rasa ada ceritanya.</p>
+        <a class="button button-light" href="#explore">Jelajahi pilihan <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-caption"><span class="caption-line"></span> Momen terbaik selalu dimulai dari meja makan.</div>
+    </section>
+
+    <section class="intro-strip container" aria-label="Tentang RasaKita">
+      <p><span class="strip-icon" aria-hidden="true">⌖</span> Pilihan lokal, dekat denganmu</p>
+      <span class="strip-divider" aria-hidden="true"></span>
+      <p><span class="strip-icon" aria-hidden="true">♡</span> Tempat untuk setiap cerita</p>
+      <span class="strip-divider" aria-hidden="true"></span>
+      <p><span class="strip-icon" aria-hidden="true">◷</span> Reservasi tanpa ribet</p>
+    </section>
+
+    <section class="explore-section container" id="explore" aria-labelledby="venues-heading">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Pilihan untukmu</p>
-          <h2 id="venues-heading">Rekomendasi tempat kuliner</h2>
+          <p class="eyebrow">Kurasi untuk harimu</p>
+          <h2 id="venues-heading">Ada rasa yang menunggumu.</h2>
         </div>
+        <p class="section-description">Temukan tempat makan pilihan di Bandar Lampung, lalu ajak orang tersayang.</p>
       </div>
       <p id="recommendation-banner" class="recommendation" aria-live="polite">Memuat rekomendasi...</p>
-      <div id="venue-list" class="grid" aria-live="polite"></div>
+      <div id="venue-list" class="venue-grid" aria-live="polite"></div>
     </section>
 
-    <section class="panel reservation-panel" aria-labelledby="reservation-heading">
-      <p class="eyebrow">Rencanakan kunjunganmu</p>
-      <h2 id="reservation-heading">Reservasi meja</h2>
-      <form id="reservation-form">
-        <label for="venue-select">Tempat kuliner</label>
-        <select id="venue-select" name="venueId" required>
-          <option value="">Pilih tempat kuliner</option>
-        </select>
-
-        <label for="customer-name">Nama pemesan</label>
-        <input id="customer-name" name="customerName" type="text" autocomplete="name" required />
-
-        <label for="guests">Jumlah tamu</label>
-        <input id="guests" name="guests" type="number" min="1" value="2" required />
-
-        <div class="form-row">
-          <div>
-            <label for="date">Tanggal</label>
-            <input id="date" name="date" type="date" required />
-          </div>
-          <div>
-            <label for="time">Waktu</label>
-            <input id="time" name="time" type="time" required />
-          </div>
+    <section class="reservation-wrap" id="reservation" aria-labelledby="reservation-heading">
+      <div class="reservation-section container">
+        <div class="reservation-copy">
+          <p class="eyebrow">Sisakan tempat untukmu</p>
+          <h2 id="reservation-heading">Meja nyaman,<br /><em>momen berkesan.</em></h2>
+          <p>Pilih tempat dan waktu yang pas. Kami bantu siapkan mejamu.</p>
+          <div class="reservation-note"><span aria-hidden="true">✳</span> Isi detail kunjunganmu untuk mulai reservasi.</div>
         </div>
 
-        <button type="submit">Pesan meja</button>
-      </form>
-      <pre id="result-box" class="result-box" aria-live="polite"></pre>
+        <div class="reservation-card">
+          <h3>Rencanakan kunjungan</h3>
+          <p class="form-intro">Lengkapi detail di bawah untuk memesan meja.</p>
+          <form id="reservation-form">
+            <label for="venue-select">Tempat kuliner</label>
+            <select id="venue-select" name="venueId" required>
+              <option value="">Pilih tempat kuliner</option>
+            </select>
+
+            <label for="customer-name">Nama pemesan</label>
+            <input id="customer-name" name="customerName" type="text" autocomplete="name" placeholder="Nama lengkap" required />
+
+            <div class="form-row">
+              <div>
+                <label for="guests">Jumlah tamu</label>
+                <input id="guests" name="guests" type="number" min="1" value="2" required />
+              </div>
+              <div>
+                <label for="date">Tanggal</label>
+                <input id="date" name="date" type="date" required />
+              </div>
+            </div>
+
+            <label for="time">Waktu kedatangan</label>
+            <input id="time" name="time" type="time" required />
+
+            <button class="button button-dark" type="submit">Pesan meja <span aria-hidden="true">→</span></button>
+          </form>
+          <pre id="result-box" class="result-box" aria-live="polite"></pre>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="brand footer-brand" href="#" aria-label="RasaKita, kembali ke atas">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>rasa<span class="brand-accent">kita</span></span>
+      </a>
+      <p>Temukan tempat, ciptakan cerita. <span aria-hidden="true">♥</span></p>
+      <small>© 2026 RasaKita · Bandar Lampung</small>
+    </div>
+  </footer>
 </body>
 </html>

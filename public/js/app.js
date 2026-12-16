@@ -17,7 +17,7 @@ async function initApp() {
 
     data.forEach((venue) => {
       const card = document.createElement("article");
-      card.className = "card";
+      card.className = "venue-card";
 
       const name = document.createElement("h3");
       name.textContent = venue.name;
@@ -25,12 +25,27 @@ async function initApp() {
       category.className = "venue-category";
       category.textContent = venue.category;
       const address = document.createElement("p");
+      address.className = "venue-address";
       address.textContent = venue.address;
       const price = document.createElement("p");
       price.className = "venue-price";
       price.textContent = venue.priceRange;
 
-      card.append(name, category, address, price);
+      const cardBottom = document.createElement("div");
+      cardBottom.className = "venue-card-bottom";
+      const reserveButton = document.createElement("button");
+      reserveButton.className = "venue-reserve";
+      reserveButton.type = "button";
+      reserveButton.textContent = "Pilih tempat →";
+      reserveButton.setAttribute("aria-label", `Pilih ${venue.name} untuk reservasi`);
+      reserveButton.addEventListener("click", () => {
+        venueSelectEl.value = String(venue.id);
+        document.getElementById("reservation").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("customer-name").focus({ preventScroll: true });
+      });
+
+      cardBottom.append(price, reserveButton);
+      card.append(category, name, address, cardBottom);
       venueListEl.appendChild(card);
       venueSelectEl.add(new Option(venue.name, venue.id));
     });

@@ -9,6 +9,9 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "../../public")));
+app.get("/favicon.ico", (req, res) => {
+  res.redirect("/favicon.svg");
+});
 app.use("/api", routes);
 app.use((error, req, res, next) => {
   console.error("Permintaan API gagal:", error);
